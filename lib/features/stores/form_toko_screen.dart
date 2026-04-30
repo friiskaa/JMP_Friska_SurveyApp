@@ -9,6 +9,7 @@ import '../../data/models/store_model.dart';
 import '../../data/repositories/store_repository.dart';
 
 class FormTokoScreen extends StatefulWidget {
+  // kalau ada toko -> edit, kalau tidak ada -> tambah baru
   final StoreModel? store; // null = tambah baru, != null = edit
   const FormTokoScreen({super.key, this.store});
 
@@ -17,9 +18,11 @@ class FormTokoScreen extends StatefulWidget {
 }
 
 class _FormTokoScreenState extends State<FormTokoScreen> {
+  // untuk menyimpan, reset, dan validasi
   final _formKey = GlobalKey<FormState>();
   final _storeRepo = StoreRepository();
 
+  // ambil input dari TextField
   final _pemilikCtrl = TextEditingController();
   final _namaTokoCtrl = TextEditingController();
   final _alamatCtrl = TextEditingController();

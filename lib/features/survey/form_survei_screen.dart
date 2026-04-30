@@ -12,6 +12,7 @@ import '../../data/repositories/survey_repository.dart';
 
 class FormSurveiScreen extends StatefulWidget {
   final StoreModel store;
+  // untuk menampilkan halaman form survei, setiap survey berkaitan dengan satu toko
   const FormSurveiScreen({super.key, required this.store});
 
   @override

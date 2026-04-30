@@ -13,6 +13,8 @@ class UserModel {
     required this.createdAt,
   });
 
+  // ambil data dari database
+  // convert data dari database ke bentuk object seperti String
   factory UserModel.fromMap(Map<String, dynamic> map) {
     return UserModel(
       id: map['id'] as int?,
@@ -23,6 +25,7 @@ class UserModel {
     );
   }
 
+  // convert object untuk di simpan ke database
   Map<String, dynamic> toMap() {
     return {
       if (id != null) 'id': id,

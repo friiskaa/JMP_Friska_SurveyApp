@@ -33,13 +33,14 @@ class _DetailTokoScreenState extends State<DetailTokoScreen> {
 
   Future<void> _loadSurveys() async {
     setState(() => _isLoading = true);
+    // ambil semua survei toko berdasarkan id
     final surveys = await _surveyRepo.getByStoreId(_store.id!);
     // Refresh store data
     final updated = await _storeRepo.getById(_store.id!);
     if (!mounted) return;
     setState(() {
-      _surveys = surveys;
-      if (updated != null) _store = updated;
+      _surveys = surveys; // isi list survey dengan data bbaru
+      if (updated != null) _store = updated; //jika ada toko terbaru update toko, jika tidak kembalikan _store
       _isLoading = false;
     });
   }

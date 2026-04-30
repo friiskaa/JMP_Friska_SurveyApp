@@ -13,8 +13,11 @@ class DaftarTokoScreen extends StatefulWidget {
 }
 
 class _DaftarTokoScreenState extends State<DaftarTokoScreen> {
+  // akses data toko
   final _storeRepo = StoreRepository();
+  // ambil inout pencarian
   final _searchCtrl = TextEditingController();
+  // menyimpan data toko dari StoreModel
   List<StoreModel> _stores = [];
   bool _isLoading = true;
 
@@ -33,8 +36,8 @@ class _DaftarTokoScreenState extends State<DaftarTokoScreen> {
   Future<void> _loadStores({String query = ''}) async {
     setState(() => _isLoading = true);
     final stores = query.isEmpty
-        ? await _storeRepo.getAll()
-        : await _storeRepo.search(query);
+        ? await _storeRepo.getAll() // ambil semua toko
+        : await _storeRepo.search(query); // cari toko berdasarkan keyword
     if (!mounted) return;
     setState(() {
       _stores = stores;

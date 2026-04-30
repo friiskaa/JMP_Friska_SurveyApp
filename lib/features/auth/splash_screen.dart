@@ -31,7 +31,9 @@ class _SplashScreenState extends State<SplashScreen>
   Future<void> _checkSession() async {
     await Future.delayed(const Duration(seconds: 2));
     if (!mounted) return;
+    // ambil akses storage
     final prefs = await SharedPreferences.getInstance();
+    // ambil data userId
     final userId = prefs.getInt(AppConstants.keyLoggedInUserId);
     if (!mounted) return;
     Navigator.pushReplacement(

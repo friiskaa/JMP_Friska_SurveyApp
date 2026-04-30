@@ -18,7 +18,9 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  // ambil data toko
   final _storeRepo = StoreRepository();
+  // ambil data survey
   final _surveyRepo = SurveyRepository();
 
   String _namaPetugas = '';

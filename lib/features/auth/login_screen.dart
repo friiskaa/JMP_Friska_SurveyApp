@@ -14,12 +14,15 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  // validasi form
   final _formKey = GlobalKey<FormState>();
+  // ambil input user
   final _usernameCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
+  // proses login ke database
   final _userRepo = UserRepository();
 
-  bool _obscurePassword = true;
+  bool _obscurePassword = true; // menyembunyikan password
   bool _isLoading = false;
 
   @override
@@ -30,10 +33,12 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _login() async {
+    // jika username/password kosong, berhenti
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isLoading = true);
 
     try {
+      // kirim username & password ke database
       final UserModel? user = await _userRepo.login(
         _usernameCtrl.text.trim(),
         _passwordCtrl.text,
@@ -41,6 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
       if (!mounted) return;
 
+      // jika username & password salah muncul error
       if (user == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -49,7 +55,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         );
       } else {
-        // Simpan sesi login
+        // simpan sesi login ke local storage
         final prefs = await SharedPreferences.getInstance();
         await prefs.setInt(AppConstants.keyLoggedInUserId, user.id!);
         await prefs.setString(AppConstants.keyLoggedInUsername, user.username);

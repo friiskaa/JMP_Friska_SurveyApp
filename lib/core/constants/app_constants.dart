@@ -16,5 +16,5 @@ class AppConstants {
   // Default admin credentials (di-seed saat install pertama)
   static const String defaultUsername = 'admin';
   static const String defaultPassword = 'admin123';
-  static const String defaultNama = 'Administrator';
+  static const String defaultNama = 'Friska';
 }

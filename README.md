@@ -268,6 +268,16 @@ flutter upgrade
 
 ---
 
+## 📱 Screenshots Hasil Modifikasi JMP_Friska
+
+### Splash Screen
+<img src="assets/screenshots/splash_screen.jpeg" width="300"/>
+
+### Onboarding
+<img src="assets/screenshots/onboarding_1.jpeg" width="300"/>
+<img src="assets/screenshots/onboarding_2.jpeg" width="300"/>
+<img src="assets/screenshots/onboarding_3.jpeg" width="300"/>
+
 ## 🤝 Kontribusi
 
 1. Fork repository ini
